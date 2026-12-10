@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -8,4 +8,42 @@
 <body>
     <a href="sign-up.php">SIGN IN</a>
 </body>
+</html> -->
+
+<?php
+    include_once 'db.php';
+    include_once 'user.php';
+
+    session_start();
+
+    $logged_in = isset($_SESSION['user_email']);
+    if (isset($_SESSION['user'])) {
+        $logged_in = true;
+        $user = unserialize($_SESSION['user']);
+    }
+
+?>
+
+<html>
+    <head></head>
+
+    <body>
+        hello world
+<?php if ($logged_in): ?>
+    <p>
+        Hello <?= htmlspecialchars($_SESSION['user_email']); ?>
+    </p>
+    <p>
+        <a href="log-out.php">Log out</a>
+    </p>
+<?php else: ?>
+        <p>
+            <a href="login/login.php">Log In</a>
+        </p>
+
+        <p>
+            <a href="sign-up.php">Sign up for an account</a>
+        </p>
+<?php endif ?>
+    </body>
 </html>
