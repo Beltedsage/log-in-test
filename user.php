@@ -11,6 +11,7 @@
         // assume that the email and password are UNSAFE
         function __construct($connection, $email, $password) {
             $this->email = mysqli_real_escape_string($connection, $email);
+            $this->password = $password;
 
             $this->token = md5(rand().time());
             $this->password_hash = password_hash($password, PASSWORD_BCRYPT);

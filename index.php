@@ -34,7 +34,7 @@
         Hello <?= htmlspecialchars($_SESSION['user_email']); ?>
     </p>
     <p>
-        <a href="log-out.php">Log out</a>
+        <a href="login/log-out.php">Log out</a>
     </p>
 <?php else: ?>
         <p>
