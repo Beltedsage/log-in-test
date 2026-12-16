@@ -25,16 +25,19 @@ try {
  
     // Optional: Enable verbose debug output during testing
     $mail->Timeout   = 10;
-    $mail->SMTPDebug = \PHPMailer\PHPMailer\SMTP::DEBUG_SERVER;
+    // $mail->SMTPDebug = \PHPMailer\PHPMailer\SMTP::DEBUG_SERVER;
  
     // Recipients (any test address works with Mailpit)
     $mail->setFrom('noreply@example.test', 'Test Sender');
     $mail->addAddress('student@example.test', 'Test Recipient');
  
     // Content
+    $link = 'http://localhost/GitHub/log-in-test/verify.php?token='. urlencode(htmlspecialchars($_SESSION['user_id']));
     $mail->isHTML(true);
     $mail->Subject = 'Mailpit Test Email via PHPMailer';
-    $mail->Body    = '<p>This is a <strong>test email</strong> sent via PHPMailer to Mailpit.</p>';
+    $mail->Body    = '
+        <p>This is a <strong>test email</strong> sent via PHPMailer to Mailpit.</p>
+        <a href="' . htmlspecialchars($link) . '">Email</a>';
     // $mail->AltBody = 'This is a test email sent via PHPMailer to Mailpit.';
  
     $mail->send();

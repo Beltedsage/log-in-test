@@ -28,10 +28,13 @@
     <head></head>
 
     <body>
-        hello world
+        <!-- hello world -->
 <?php if ($logged_in): ?>
+    <?php include 'email.php'?>
     <p>
         Hello <?= htmlspecialchars($_SESSION['user_email']); ?>
+        <br>
+        DEBUG: token: <?= htmlspecialchars($_SESSION['user_id']); ?>
     </p>
     <p>
         <a href="login/log-out.php">Log out</a>

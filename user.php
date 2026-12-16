@@ -7,19 +7,21 @@
         public $token = "";
         public $authenticated = false;
         private $connection;
+        public $id = null;
 
         // assume that the email and password are UNSAFE
         function __construct($connection, $email, $password) {
             $this->email = mysqli_real_escape_string($connection, $email);
             $this->password = $password;
 
-            $this->token = md5(rand().time());
+            
             $this->password_hash = password_hash($password, PASSWORD_BCRYPT);
 
             $this->connection = $connection;
         }
 
         function insert() {
+            $this->token = md5(rand().time());
             $sql = "
             INSERT INTO users (
                     email,
@@ -55,6 +57,8 @@
 
                 if (password_verify($this->password, $row["password"])) {
                     $this->authenticated = true;
+                    $this->token = $row["token"];   // <-- add this
+                    $this->id    = $row["id"];      // <-- add this
                 }
             }
         }
