@@ -5,7 +5,7 @@
     $token = $_GET['token'] ?? '';
 
     if (!preg_match('/^[a-f0-9]{32}$/', $token)) {
-        exit('Invalid verification link.');
+        exit('Invalid verification link.<br><a href="index.php">Return to home</a>');
     }
 
     $stmt = mysqli_prepare($connection, 'SELECT id, is_active FROM users WHERE token = ?');
@@ -15,17 +15,17 @@
     $user = mysqli_fetch_assoc($result);
 
     if (!$user) {
-        exit('Invalid verification link.');
+        exit('Invalid verification link.<br><a href="index.php">Return to home</a>');
     }
 
     if ((int)$user['is_active'] === 1) {
-        exit('You have already verified this email address');
+        exit('You have already verified this email address.<br><a href="index.php">Return to home</a>');
     }
 
     $update = mysqli_prepare($connection, 'UPDATE users SET is_active = 1 WHERE id = ?');
     mysqli_stmt_bind_param($update, 'i', $user['id']);
     mysqli_stmt_execute($update);
 
-    echo 'Thanks, your email address is now verified.';
+    echo 'Thanks, your email address is now verified.<br><a href="index.php">Return to home</a>';
 
 ?>

@@ -63,6 +63,8 @@
             return $this->authenticated;
         }
 
+        // SETTING DATA IN THE DATABASE
+
         function set_email($email) {
             $this->email = $email;
         }

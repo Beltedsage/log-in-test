@@ -13,7 +13,8 @@
     if ($u->is_logged_in()) {
         session_start();
         $_SESSION['user_email'] = $u->email;
-        $_SESSION['user_id'] = $u->token;
+        $_SESSION['user_id'] = $u->id;
+        $_SESSION['user_token'] = $u->token;
 
         header("Location: ../index.php");
     } else {

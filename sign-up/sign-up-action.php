@@ -1,6 +1,6 @@
 <?php
-    include_once "db.php";
-    include_once "user.php";
+    include_once "../db.php";
+    include_once "../user.php";
     
     // if ( ! isset($_POST["email"])) {
     //     header("location: /");
@@ -13,3 +13,6 @@
     $user->insert();
     var_dump($_POST);
 ?>
+
+<br>
+<a href="../index.php">Return to home</a>

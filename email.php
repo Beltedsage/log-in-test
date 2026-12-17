@@ -1,4 +1,5 @@
 <?php
+session_start();
  
 //
 // YOU NEED LARAGON MAILPIT RUNNING
@@ -32,7 +33,7 @@ try {
     $mail->addAddress('student@example.test', 'Test Recipient');
  
     // Content
-    $link = 'http://localhost/GitHub/log-in-test/verify.php?token='. urlencode(htmlspecialchars($_SESSION['user_id']));
+    $link = 'http://localhost/GitHub/log-in-test/verify.php?token='. urlencode(htmlspecialchars($_SESSION['user_token']));
     $mail->isHTML(true);
     $mail->Subject = 'Mailpit Test Email via PHPMailer';
     $mail->Body    = '
@@ -41,7 +42,7 @@ try {
     // $mail->AltBody = 'This is a test email sent via PHPMailer to Mailpit.';
  
     $mail->send();
-    echo 'Test email has been sent to Mailpit.';
+    echo 'Test email has been sent to Mailpit.<br><a href="index.php">Return to home</a>';
 } catch (Exception $e) {
-    echo "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
+    echo 'Message could not be sent. Mailer Error: {$mail->ErrorInfo}<br><a href="index.php">Return to home</a>';
 }
