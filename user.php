@@ -10,12 +10,8 @@
         public $id = null;
 
         // assume that the email and password are UNSAFE
-        function __construct($connection, $email, $password) {
-            $this->email = mysqli_real_escape_string($connection, $email);
-            $this->password = $password;
-
-            
-            $this->password_hash = password_hash($password, PASSWORD_BCRYPT);
+        function __construct($connection) {
+        
 
             $this->connection = $connection;
         }
@@ -65,6 +61,15 @@
 
         function is_logged_in() {
             return $this->authenticated;
+        }
+
+        function set_email($email) {
+            $this->email = $email;
+        }
+
+        function set_password($password) {
+            $this->password = $password;
+            $this->password_hash = password_hash($password, PASSWORD_DEFAULT);
         }
     }
 

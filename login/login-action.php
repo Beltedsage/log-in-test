@@ -3,7 +3,10 @@
     include_once '../db.php';
     include_once '../user.php';
 
-    $u = new User($connection, $_POST['email'], $_POST['password']);
+    $u = new User($connection);
+
+    $u->set_email($_POST["email"]);
+    $u->set_password($_POST["password"]);
 
     $u->authenticate();
 

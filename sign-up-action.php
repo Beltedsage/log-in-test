@@ -7,7 +7,9 @@
     //     exit();
     // }
 
-    $user = new User($connection, $_POST["email"], $_POST["password"]);
+    $user = new User($connection);
+    $user->set_email($_POST["email"]);
+    $user->set_password($_POST["password"]);
     $user->insert();
     var_dump($_POST);
 ?>

@@ -30,7 +30,7 @@
     <body>
         <!-- hello world -->
 <?php if ($logged_in): ?>
-    <?php include 'email.php'?>
+    <!-- <?php include 'email.php'?> -->
     <p>
         Hello <?= htmlspecialchars($_SESSION['user_email']); ?>
         <br>
@@ -39,13 +39,17 @@
     <p>
         <a href="login/log-out.php">Log out</a>
     </p>
+
+    <p>
+        <a href="email.php">Email</a>
+    </p>
 <?php else: ?>
         <p>
-            <a href="login/login.php">Log In</a>
+            <a href="login/login.html">Log In</a>
         </p>
 
         <p>
-            <a href="sign-up.php">Sign up for an account</a>
+            <a href="sign-up.html">Sign up for an account</a>
         </p>
 <?php endif ?>
     </body>
